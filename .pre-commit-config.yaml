@@ -44,7 +44,10 @@ repos:
         entry: >
           bash -c '
             cd frontend;
-            npm install;
+            if [ ! -d "node_modules" ] || [ ! -f "node_modules/@eslint/js/package.json" ]; then
+              echo "Dependencies missing. Please run: cd frontend && npm install";
+              exit 1;
+            fi;
             for file in "$@"; do
               # remove the leading "frontend/" from each path
               rel="${file#frontend/}";
