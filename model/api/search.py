@@ -53,9 +53,19 @@ async def search_collection(
         Documents: relevant documents
     """
 
-    pre_filter = {"match": {"metadata.collection_id.keyword": str(collection_id)}}
+    # NOTE Torchbox change below. It's not clear whether this was the original
+    # intent of this query compiling script, and it's important to note that
+    # this is a behavioural part of the code. A bad change here could impact
+    # the quality of results.
+    pre_filter = {
+        "bool": {
+            "must": [{"match": {"metadata.collection_id.keyword": str(collection_id)}}]
+        }
+    }
     if keywords:
-        pre_filter["match"]["text"] = {"query": "\n".join(keywords)}
+        pre_filter["bool"]["must"].append(
+            {"match": {"text": {"query": "\n".join(keywords)}}}
+        )
 
     vector_store = config.get_vector_store()
     results = vector_store.similarity_search(
