@@ -1,4 +1,6 @@
-FROM mwendler/figlet
+FROM alpine:latest
+
+RUN apk add --no-cache figlet
 
 RUN mkdir /app
 WORKDIR /app
