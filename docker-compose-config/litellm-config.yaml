@@ -1,0 +1,89 @@
+# LiteLLM Configuration for Multiple LLM Providers
+# This provides an OpenAI-compatible API for various models
+
+model_list:
+  # AWS Bedrock Models
+  - model_name: bedrock-claude-3-haiku
+    litellm_params:
+      # model: anthropic.claude-3-haiku-20240307-v1:0
+      # aws_access_key_id: "os.environ/AWS_ACCESS_KEY_ID"
+      # aws_secret_access_key: "os.environ/AWS_SECRET_ACCESS_KEY"
+      # aws_region_name: "os.environ/AWS_DEFAULT_REGION"
+      # Map to OpenAI
+      model: "gpt-4o-mini"
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  - model_name: bedrock-claude-3-sonnet
+    litellm_params:
+      # model: anthropic.claude-3-5-sonnet-20241022-v2:0
+      # aws_access_key_id: "os.environ/AWS_ACCESS_KEY_ID"
+      # aws_secret_access_key: "os.environ/AWS_SECRET_ACCESS_KEY"
+      # aws_region_name: "os.environ/AWS_DEFAULT_REGION"
+      # Map to OpenAI
+      model: "gpt-4o"
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  - model_name: bedrock-claude-3-opus
+    litellm_params:
+      # model: anthropic.claude-3-opus-20240229-v1:0
+      # aws_access_key_id: "os.environ/AWS_ACCESS_KEY_ID"
+      # aws_secret_access_key: "os.environ/AWS_SECRET_ACCESS_KEY"
+      # aws_region_name: "os.environ/AWS_DEFAULT_REGION"
+      # Map to OpenAI
+      model: "gpt-4o"
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  # Standard OpenAI API Models
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: gpt-4o-mini
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  - model_name: gpt-4o
+    litellm_params:
+      model: gpt-4o
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  # Azure OpenAI Models
+  - model_name: azure/o4-mini
+    litellm_params:
+      # model: azure/o4-mini
+      # api_key: "os.environ/AZURE_OPENAI_API_KEY"
+      # api_base: "os.environ/AZURE_OPENAI_API_BASE"
+      # api_version: "os.environ/AZURE_OPENAI_API_VERSION"
+      # Map to OpenAI
+      model: "gpt-4o-mini"
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  # OpenAI Embedding Models
+  - model_name: text-embedding-3-large
+    litellm_params:
+      model: text-embedding-3-large
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  - model_name: text-embedding-3-small
+    litellm_params:
+      model: text-embedding-3-small
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+  - model_name: text-embedding-ada-002
+    litellm_params:
+      model: text-embedding-ada-002
+      api_key: "os.environ/OPENAI_API_KEY"  # pragma: allowlist secret
+
+general_settings:
+  # Use master key from environment for authentication
+  master_key: "os.environ/LITELLM_MASTER_KEY"
+
+  # Enable streaming for chat
+  stream: true
+
+  # Logging
+  set_verbose: true
+  debug: true
+  log_raw_request_response: true
+
+# Health check endpoint
+litellm_settings:
+  success_callback: ["langfuse"]
+  failure_callback: ["langfuse"]
