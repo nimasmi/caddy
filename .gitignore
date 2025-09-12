@@ -11,6 +11,7 @@ __pycache__/
 .env
 Brewfile.lock.json
 *.pdf
+.htpasswd
 
 # Terraform
 **/.terraform/*
@@ -19,7 +20,7 @@ Brewfile.lock.json
 # Terraform lock files
 */.terraform.lock.hcl
 .terraform.lock.hcl
-*.terraform.lock.hcl 
+*.terraform.lock.hcl
 
 # Data
 *.csv
